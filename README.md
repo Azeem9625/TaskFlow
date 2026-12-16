@@ -424,15 +424,4 @@ Independent deployment is planned.
 
 ---
 
-## Project Status
 
-Source code available.
-
-Independent deployment and runtime validation planned.
-
----
-
-## Credits
-
-Based on the original implementation by Fahad Mubeen,
-reused with permission.
