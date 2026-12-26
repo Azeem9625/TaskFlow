@@ -1,427 +1,158 @@
-# TaskFlow — Full-Stack Task Management Platform
+# TaskFlow
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat&logo=swagger&logoColor=black)
-![JWT](https://img.shields.io/badge/JWT-Authentication-black)
+A full-stack task management application exploring REST APIs, JWT-based authentication, relational persistence and layered backend architecture.
+
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.6-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-85EA2D?style=flat-square&logo=swagger&logoColor=black)
 
 ## Overview
 
-TaskFlow is a full-stack task management platform built
-using Java, Spring Boot, MySQL and Vanilla JavaScript.
+TaskFlow provides a browser interface for registering, signing in, creating and organizing personal tasks. The frontend communicates with a Spring Boot REST backend.
 
-The application follows a layered MVC architecture,
-separating presentation, business logic and persistence
-responsibilities.
+## Architecture
 
-It incorporates JWT-based authentication, role-based
-authorization, RESTful APIs, automated database migrations
-and centralized exception handling to provide a modular
-and maintainable application architecture.
-
----
-
-## System Architecture
-
-```text
-              +------------------------+
-              |    Client Browser      |
-              | HTML / CSS / JavaScript|
-              +-----------+------------+
-                          |
-                     HTTP / REST
-                          |
-                          v
-              +------------------------+
-              | Spring Security & JWT  |
-              | Authentication Layer   |
-              +-----------+------------+
-                          |
-                          v
-              +------------------------+
-              |    Controller Layer    |
-              |     REST Endpoints     |
-              +-----------+------------+
-                          |
-                          v
-              +------------------------+
-              |     Service Layer      |
-              |     Business Logic     |
-              +-----------+------------+
-                          |
-                          v
-              +------------------------+
-              |    Repository Layer    |
-              |    Data Persistence    |
-              +-----------+------------+
-                          |
-                          v
-              +------------------------+
-              |     MySQL Database     |
-              |   Flyway Migrations    |
-              +------------------------+
+```mermaid
+flowchart TD
+    A[Browser: HTML / CSS / JavaScript] -->|HTTP REST + Bearer token| B[Spring Boot / Spring Security]
+    B --> C[REST controllers]
+    C --> D[Business logic]
+    D --> E[Spring Data JPA]
+    E --> F[(MySQL)]
 ```
 
-### Architecture Breakdown
+The diagram represents the documented layered design. The build configuration includes Spring Security, JWT, JPA and Flyway dependencies.
 
-- Presentation Layer: Handles user interaction through
-  a responsive web interface.
+## Features
 
-- Controller Layer: Exposes RESTful endpoints and
-  processes incoming HTTP requests.
+The frontend source includes:
 
-- Service Layer: Encapsulates application business logic.
+- Registration, login and logout screens.
+- Task creation, editing, deletion and completion controls.
+- All, pending and completed task filters.
+- Bearer token handling and session restoration using local storage.
+- REST request handling and error messages.
 
-- Repository Layer: Manages database interactions.
+Backend dependencies support JWT authentication, relational persistence, validation, database migrations and OpenAPI documentation. End-to-end behavior and authorization rules require runtime verification.
 
-- Security Layer: Handles authentication and authorization.
+## Tech stack
 
-- Persistence Layer: Stores application data in MySQL.
+| Layer | Technology |
+| --- | --- |
+| Backend | Java 17, Spring Boot 3.5.6 |
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Persistence | MySQL, Spring Data JPA |
+| Security | Spring Security, JJWT 0.12.6 |
+| Database migration | Flyway |
+| API documentation | Springdoc OpenAPI 2.8.8 |
+| Build | Gradle |
+| Packaging | Multi-stage Dockerfile |
 
----
-
-## Key Features
-
-### 1. Task Management
-
-- Task creation and management.
-- Updating existing tasks.
-- Task completion tracking.
-- Task deletion.
-- Persistent task storage.
-
-### 2. JWT-Based Authentication
-
-- Token-based user authentication.
-- Stateless authentication architecture.
-- Protected REST API endpoints.
-- JWT validation through Spring Security.
-
-### 3. Role-Based Authorization
-
-- Access control based on user roles.
-- Authorization of protected resources.
-- Separation of authentication and authorization logic.
-- Security integration at the API layer.
-
-### 4. RESTful API Architecture
-
-- Structured HTTP request and response handling.
-- Separation of controllers and business logic.
-- DTO-based data transfer.
-- Standard HTTP methods and response codes.
-
-### 5. Responsive Frontend
-
-- HTML5-based application structure.
-- CSS-based responsive styling.
-- Vanilla JavaScript for client-side functionality.
-- REST API integration.
-- Dynamic user interface updates.
-
-### 6. Centralized Exception Handling
-
-- Global exception handling using @ControllerAdvice.
-- Consistent API error responses.
-- Separation of error handling from business logic.
-- Improved application maintainability.
-
-### 7. Automated Database Migrations
-
-- Database version management using Flyway.
-- Structured SQL migration scripts.
-- Reproducible database schema changes.
-- Controlled database evolution.
-
-### 8. API Documentation
-
-- Swagger UI integration.
-- Interactive REST API documentation.
-- Endpoint inspection and testing.
-- Request and response documentation.
-
-### 9. Containerization
-
-- Docker-based application packaging.
-- Consistent runtime environments.
-- Simplified deployment workflow.
-- Environment-based configuration.
-
----
-
-## Authentication Architecture
-
-```text
-       User Login Request
-               |
-               v
-       Authentication API
-               |
-               v
-       Credential Validation
-               |
-               v
-        JWT Generation
-               |
-               v
-       Token Sent to Client
-               |
-               v
-       Subsequent API Request
-       Authorization: Bearer JWT
-               |
-               v
-        JWT Verification
-               |
-               v
-       Role-Based Authorization
-               |
-               v
-       Protected REST Resource
-```
-
-The authentication layer uses JWT tokens to identify
-authenticated users and Spring Security to enforce
-access-control rules.
-
----
-
-## Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming Language | Java |
-| Backend Framework | Spring Boot |
-| Security Framework | Spring Security |
-| Authentication | JSON Web Token (JWT) |
-| Database | MySQL |
-| Database Migration | Flyway |
-| Frontend | HTML5, CSS3, JavaScript |
-| API Architecture | REST |
-| API Documentation | Swagger UI |
-| Build Tool | Gradle |
-| Containerization | Docker |
-| Version Control | Git |
-
----
-
-## Design Patterns and SOLID Principles
-
-### 1. Model-View-Controller Architecture
-
-The application separates presentation, request handling,
-business logic and persistence responsibilities through
-a layered architecture.
-
-This improves modularity, readability and maintainability.
-
-### 2. Adapter Design Pattern
-
-Dedicated conversion components handle transformations
-between persistence entities and Data Transfer Objects.
-
-Benefits include:
-
-- Separation of internal and external data representations.
-- Reduced coupling between application layers.
-- Consistent API response structures.
-- Improved maintainability.
-
-### 3. Repository Pattern
-
-Database operations are encapsulated within repository
-components, separating persistence logic from application
-business logic.
-
-### 4. Dependency Injection
-
-Spring manages application dependencies, reducing direct
-coupling between components and improving modularity.
-
-### SOLID Principles
-
-The application architecture demonstrates:
-
-- Single Responsibility Principle.
-- Open/Closed Principle.
-- Separation of Concerns.
-- Dependency Inversion.
-- Modular Component Design.
-
----
-
-## Project Structure
+## Repository structure
 
 ```text
 TaskFlow/
-|
-+-- backend/
-|   |
-|   +-- src/
-|   +-- Gradle configuration
-|   +-- Application configuration
-|   +-- Database migrations
-|   +-- Docker configuration
-|
-+-- frontend/
-|   |
-|   +-- HTML files
-|   +-- CSS files
-|   +-- JavaScript files
-|
-+-- .gitignore
-+-- README.md
+├── backend/
+│   ├── src/
+│   ├── build.gradle
+│   ├── gradle/
+│   └── Dockerfile
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   └── script.js
+└── README.md
 ```
 
----
+## Getting started
 
-## Database Management
+### 1. Prerequisites
 
-MySQL is used as the relational persistence layer.
-
-Flyway manages database schema migrations, enabling
-structured and version-controlled database changes.
-
-Database connection settings should be configured
-according to the local or deployment environment.
-
-Private credentials should never be committed to
-the repository.
-
----
-
-## Prerequisites
-
-Before running the application locally, ensure that
-the following tools are available:
-
-- Java Development Kit
-- MySQL Server
-- Git
+- JDK 17, Git and MySQL Server
+- A modern browser and a local static web server
 - Docker (optional)
-- Modern Web Browser
 
-The Gradle Wrapper is included in the backend project.
-
----
-
-## Local Setup
-
-### Step 1: Database Configuration
-
-Start MySQL and configure the database connection
-settings required by the Spring Boot application.
-
-Set the required environment variables for database
-credentials and application security.
-
-### Step 2: Start Backend
-
-Navigate to the backend directory:
+### 2. Clone
 
 ```bash
-cd backend
+git clone https://github.com/Azeem9625/TaskFlow.git
+cd TaskFlow/backend
 ```
 
-For Windows:
+### 3. Configure the backend
+
+Start MySQL and configure the database connection and JWT settings required by the backend. The standard application.yml and application.properties paths were not available during documentation review; consult the source for required configuration before running. Keep credentials and signing secrets outside version control.
+
+### 4. Start the backend
+
+Windows PowerShell:
 
 ```powershell
 .\gradlew.bat bootRun
 ```
 
-For macOS or Linux:
+Linux / macOS:
 
 ```bash
 ./gradlew bootRun
 ```
 
-### Step 3: Start Frontend
+### 5. Start the frontend
 
-Open the frontend directory using VS Code.
+In `frontend/script.js`, replace the existing hosted API URL with your own local backend address:
 
-Serve the frontend using a local development server
-such as Live Server.
-
-Configure the frontend API base URL to match the
-running backend instance.
-
-### Step 4: Explore REST APIs
-
-Access Swagger UI using the application's configured
-Swagger endpoint.
-
-Use the interactive documentation to explore and
-test available API operations.
-
----
-
-## Deployment Architecture
-
-```text
-        User Browser
-             |
-             v
-       GitHub Pages
-     Frontend Hosting
-             |
-          HTTPS
-             |
-             v
-          Render
-    Spring Boot Backend
-             |
-             v
-          Railway
-       MySQL Database
+```javascript
+const API_BASE_URL = 'http://localhost:8080/api';
 ```
 
-### Planned Deployment Stack
+Serve the frontend directory using a local static server (for example, VS Code Live Server). Configure backend CORS for your frontend origin. Do not send credentials to the existing third-party hosted URL when testing your own installation.
 
-| Component | Platform |
-|---|---|
-| Frontend Hosting | GitHub Pages |
-| Backend Hosting | Render |
-| Database Hosting | Railway |
-| Containerization | Docker |
+## REST API reference
 
-Independent deployment is planned.
+The following routes are called by the frontend JavaScript. Backend route compatibility has not been independently verified.
 
----
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | /api/public/register | Register a user |
+| POST | /api/public/login | Sign in |
+| GET | /api/todos | List tasks |
+| POST | /api/todos | Create a task |
+| PUT | /api/todos/{id} | Edit a task |
+| PUT | /api/todos/{id}/toggle | Toggle completion |
+| DELETE | /api/todos/{id} | Delete a task |
 
-## Engineering Concepts Demonstrated
+The client attaches an Authorization: Bearer token header when a token is available. The frontend contains a comment about a possible DELETE mapping mismatch; verify this against the backend controller.
 
-- Full-Stack Application Development
-- Layered Software Architecture
-- REST API Development
-- JWT Authentication
-- Role-Based Access Control
-- Relational Database Management
-- Database Schema Migration
-- Object-Oriented Programming
-- Design Patterns
-- SOLID Principles
-- Dependency Injection
-- Exception Handling
-- API Documentation
-- Containerization
+Springdoc OpenAPI is included in the build. If enabled with default settings, Swagger UI is typically available at /swagger-ui/index.html.
 
----
+## Docker
 
-## Future Enhancements
+From the backend directory:
 
-- Task priority management
-- Deadline tracking
-- Advanced search and filtering
-- Task completion analytics
-- Email notifications
-- Team collaboration
-- Redis-based caching
-- CI/CD integration
-- Automated integration testing
+```bash
+docker build -t taskflow-backend .
+```
 
----
+The Dockerfile uses a Java 17 build stage and a Java 17 runtime stage, exposing port 8080. Supply the required database and security configuration and network connectivity when running the container. The Docker build skips tests.
 
+## Testing
 
+Run the Gradle test task from the backend directory:
+
+```powershell
+.\gradlew.bat test
+```
+
+On Linux / macOS, use `./gradlew test`. No passing test results or deployment claims are made here.
+
+## Project status and credits
+
+TaskFlow is a learning adaptation of the following projects by Fahad Mubeen, referenced in the original frontend:
+
+- [Original frontend](https://github.com/fahad-mubeen/todoApp-Frontend)
+- [Original backend](https://github.com/fahad-mubeen/todoapp-backend-springboot)
+
+Confirm original license and redistribution permissions. Independent deployment, full backend configuration, security behavior and end-to-end testing remain to be verified.
